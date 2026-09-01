@@ -4,6 +4,8 @@ A third-party phone remote-access plugin compatible with DeepSeek Harness (DSH):
 
 > ⚠️ **Non-official notice**: this is a community third-party project with no affiliation, endorsement, partnership or authorization from DeepSeek. The project name follows the official brand guidelines (using the DSH abbreviation to signal ecosystem association).
 
+**Supported devices**: any device with a modern browser — phones, tablets, laptops, desktops. The client installs **nothing** (the QR code is just a phone convenience; other devices simply open the URL).
+
 ## How it works
 
 dsh web's `/api` browser-trust fence only accepts requests whose Host/Origin look loopback (the CLI deliberately forbids binding to 0.0.0.0). This plugin runs an authenticated "header-rewriting" gateway inside the dsh process:

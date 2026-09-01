@@ -116,7 +116,7 @@ function GateSettingsPanel({ rpcCall, t }) {
   return h('div', { style: styles.card },
     h('div', null,
       h('strong', null, '📱 ' + t('section')),
-      h('div', { style: styles.muted }, t('lanHint'))),
+      h('div', { style: styles.muted }, t('subtitle'))),
 
     // ---------- 局域网 ----------
     h('div', { style: styles.block },

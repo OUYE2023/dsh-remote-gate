@@ -1690,6 +1690,7 @@ function qrDataUrl(text, cellSize = 8, margin = 3) {
 var NS = "dsh-remote-gate";
 var zh = {
   section: "\u624B\u673A\u8BBF\u95EE",
+  subtitle: "\u624B\u673A\u3001\u5E73\u677F\u6216\u4EFB\u4F55\u5E26\u6D4F\u89C8\u5668\u7684\u8BBE\u5907\uFF0C\u626B\u7801\u6216\u6253\u5F00\u5730\u5740\u5373\u7528\uFF0C\u5BA2\u6237\u7AEF\u96F6\u5B89\u88C5",
   lanTitle: "\u{1F4F6} \u5C40\u57DF\u7F51\uFF08\u540C\u4E00 WiFi\uFF09",
   lanHint: "\u624B\u673A\u8FDE\u540C\u4E00 WiFi \u540E\u626B\u7801\u6253\u5F00\uFF1B\u9700\u8981\u8F93\u5165\u7528\u6237\u540D\u4E0E\u5BC6\u7801",
   lanAccess: "\u5C40\u57DF\u7F51\u8BBF\u95EE",
@@ -1728,6 +1729,7 @@ var zh = {
 };
 var en = {
   section: "Phone access",
+  subtitle: "Phones, tablets, or any device with a browser \u2014 scan or open the URL, zero client installs",
   lanTitle: "\u{1F4F6} LAN (same Wi-Fi)",
   lanHint: "Scan to open once the phone joins the same Wi-Fi; username & password required",
   lanAccess: "LAN access",
@@ -1885,7 +1887,7 @@ function GateSettingsPanel({ rpcCall, t }) {
       "div",
       null,
       (0, import_react.createElement)("strong", null, "\u{1F4F1} " + t("section")),
-      (0, import_react.createElement)("div", { style: styles.muted }, t("lanHint"))
+      (0, import_react.createElement)("div", { style: styles.muted }, t("subtitle"))
     ),
     // ---------- 局域网 ----------
     (0, import_react.createElement)(

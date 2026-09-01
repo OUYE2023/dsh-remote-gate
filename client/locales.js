@@ -4,6 +4,7 @@ export const NS = 'dsh-remote-gate';
 
 export const zh = {
   section: '手机访问',
+  subtitle: '手机、平板或任何带浏览器的设备，扫码或打开地址即用，客户端零安装',
   lanTitle: '📶 局域网（同一 WiFi）',
   lanHint: '手机连同一 WiFi 后扫码打开；需要输入用户名与密码',
   lanAccess: '局域网访问',
@@ -43,6 +44,7 @@ export const zh = {
 
 export const en = {
   section: 'Phone access',
+  subtitle: 'Phones, tablets, or any device with a browser — scan or open the URL, zero client installs',
   lanTitle: '📶 LAN (same Wi-Fi)',
   lanHint: 'Scan to open once the phone joins the same Wi-Fi; username & password required',
   lanAccess: 'LAN access',
