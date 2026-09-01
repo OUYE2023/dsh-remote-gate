@@ -1,0 +1,6 @@
+# dsh-remote-gate 组合包补丁：把一个插件插入配置树。
+# 插件本体（host 端）由 package.json 的 exports["."] 指向 lib/index.mjs，
+# 客户端 bundle 由 exports["./client"] 指向 client/client.js。
+- insert:
+    - id: dsh-remote-gate
+      name: dsh-remote-gate

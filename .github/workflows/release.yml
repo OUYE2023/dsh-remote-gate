@@ -1,0 +1,32 @@
+name: release
+
+# 推送版本 tag（v*）时自动构建客户端 bundle 并发布 tgz 到 Release
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:client
+      - run: npm test
+      - name: Pack tarball
+        id: pack
+        run: |
+          npm pack
+          echo "tgz=$(ls dsh-remote-gate-*.tgz)" >> "$GITHUB_OUTPUT"
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.pack.outputs.tgz }}
+          generate_release_notes: true

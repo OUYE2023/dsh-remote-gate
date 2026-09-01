@@ -1,0 +1,65 @@
+{
+  "name": "dsh-remote-gate",
+  "description": "兼容 DeepSeek Harness（DSH）的第三方手机远程访问插件：一个包、一个设置页，自定义用户名/密码，局域网扫码直连 + 公网 cloudflared 隧道，手机浏览器即开即用。",
+  "type": "module",
+  "main": "lib/index.mjs",
+  "bin": {
+    "dsh-remote-gate": "bin/dsh-remote-gate.mjs"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.mjs"
+    },
+    "./client": "./client/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "client",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:client": "node client/build.mjs",
+    "test": "node --test --test-timeout=30000 \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "mobile",
+    "remote",
+    "qr",
+    "tunnel"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "version": "0.1.0"
+}
