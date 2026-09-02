@@ -49,7 +49,9 @@ function GateSettingsPanel({ rpcCall, t }) {
   const [namedForm, setNamedForm] = useState(null);
 
   const call = async (endpoint, payload) => {
-    const res = await rpcCall(endpoint, payload);
+    // payload 必须显式给对象：undefined 会被 JSON.stringify 丢弃，
+    // 导致信封缺 payload 键而被宿主以 "invalid client-request message" 拒绝。
+    const res = await rpcCall(endpoint, payload ?? {});
     if (!res?.ok) throw new Error(res?.error?.message ?? 'RPC failed');
     return res.value;
   };
@@ -193,7 +195,7 @@ function GateSettingsPanel({ rpcCall, t }) {
 }
 
 function apply(ctx) {
-  const rpcCall = (endpoint, payload, signal) => ctx.connection.rpc.call(RPC_CHANNEL, endpoint, payload, signal);
+  const rpcCall = (endpoint, payload, signal) => ctx.connection.rpc.call(RPC_CHANNEL, endpoint, payload ?? {}, signal);
   const translate = ctx.locale.bind(NS);
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-remote-gate: locale');
   ctx.slots.inject('settings.section', () => ctx.slots.register(

@@ -1801,7 +1801,7 @@ function GateSettingsPanel({ rpcCall, t }) {
   const [disclaimer, setDisclaimer] = (0, import_react.useState)({ open: false, checked: false });
   const [namedForm, setNamedForm] = (0, import_react.useState)(null);
   const call = async (endpoint, payload) => {
-    const res = await rpcCall(endpoint, payload);
+    const res = await rpcCall(endpoint, payload ?? {});
     if (!res?.ok) throw new Error(res?.error?.message ?? "RPC failed");
     return res.value;
   };
@@ -2002,7 +2002,7 @@ function GateSettingsPanel({ rpcCall, t }) {
   );
 }
 function apply(ctx) {
-  const rpcCall = (endpoint, payload, signal) => ctx.connection.rpc.call(RPC_CHANNEL, endpoint, payload, signal);
+  const rpcCall = (endpoint, payload, signal) => ctx.connection.rpc.call(RPC_CHANNEL, endpoint, payload ?? {}, signal);
   const translate = ctx.locale.bind(NS);
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), "dsh-remote-gate: locale");
   ctx.slots.inject("settings.section", () => ctx.slots.register(
