@@ -1,5 +1,6 @@
 // dsh-remote-gate 宿主侧 apply 路径测试：用 mock cordis 上下文调用 apply()，
 // 验证：网关真实监听、Basic 认证、改头转发到真实 dsh、RPC 通道注册与 status 响应。
+// 依赖本机运行中的 dsh web（127.0.0.1:3080）；CI/无 dsh 环境自动跳过。
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,10 +8,23 @@ import { tmpdir } from 'node:os';
 import { mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
 import { request as httpRequest } from 'node:http';
+import net from 'node:net';
 
 process.env.DSH_HOME = mkdtempSync(join(tmpdir(), 'gate-test-'));
 
 const { apply } = await import('../lib/index.mjs');
+
+/** 127.0.0.1:<port> 是否有监听（集成测试的前置条件探测）。 */
+function portOpen(port) {
+  return new Promise((resolve) => {
+    const sock = net.connect({ host: '127.0.0.1', port }, () => {
+      sock.destroy();
+      resolve(true);
+    });
+    sock.on('error', () => resolve(false));
+    sock.setTimeout(1000, () => { sock.destroy(); resolve(false); });
+  });
+}
 
 function mockCtx() {
   const calls = { rpcHandle: null };
@@ -36,7 +50,11 @@ function mockCtx() {
 
 const basic = (u, p) => `Basic ${Buffer.from(`${u}:${p}`).toString('base64')}`;
 
-test('apply()：网关启动 + RPC 注册 + 改头认证全链路', async () => {
+test('apply()：网关启动 + RPC 注册 + 改头认证全链路', async (t) => {
+  if (!(await portOpen(3080))) {
+    t.skip('本机无运行中的 dsh web（CI 环境），跳过集成路径 | no live dsh web, skipping integration path');
+    return;
+  }
   const { ctx, calls, dispose } = mockCtx();
   apply(ctx, { port: 3092, user: 'gateuser', pass: 'applytest123' });
 
