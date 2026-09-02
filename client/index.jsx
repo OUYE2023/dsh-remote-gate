@@ -131,6 +131,7 @@ function GateSettingsPanel({ rpcCall, t }) {
           ? h('div', null,
             lanUrl && h('img', { src: qrDataUrl(lanUrl), style: styles.qr, alt: 'QR' }),
             lanUrl && h('div', { style: styles.code }, lanUrl),
+            h('div', { style: { ...styles.muted, marginTop: 10, fontWeight: 600 } }, t('credTitle')),
             h('div', { style: styles.row },
               h('span', null, t('credUser') + '：' + (status?.credentials?.user ?? '')),
               h('span', null, t('credPass') + '：' + (showPass ? (status?.credentials?.pass ?? '') : '••••••••')),
@@ -145,7 +146,7 @@ function GateSettingsPanel({ rpcCall, t }) {
                 ' ',
                 h('button', { style: styles.primary, onClick: saveCreds }, t('credSave')))
               : h('div', { style: { marginTop: 8 } },
-                h('button', { style: styles.btn, onClick: () => setCredForm({ user: status?.credentials?.user ?? 'dsh', pass: '' }) }, t('credSave') + ' / ' + t('credGenerate'))))
+                h('button', { style: styles.primary, onClick: () => setCredForm({ user: status?.credentials?.user ?? 'dsh', pass: '' }) }, '✏️ ' + t('credEdit'))))
           : h('div', { style: styles.muted }, '代理未就绪 | gateway not ready')),
 
     // ---------- 公网 ----------
@@ -159,7 +160,8 @@ function GateSettingsPanel({ rpcCall, t }) {
       tunnelRunning && status?.tunnel?.url && h('div', null,
         h('img', { src: qrDataUrl(status.tunnel.url), style: styles.qr, alt: 'QR' }),
         h('div', { style: styles.code }, status.tunnel.url),
-        namedMode ? null : h('div', { style: { ...styles.warn, marginTop: 6 } }, t('wanEphemeral'))),
+        namedMode ? null : h('div', { style: { ...styles.warn, marginTop: 6 } }, t('wanEphemeral')),
+        h('div', { style: { ...styles.muted, marginTop: 6 } }, t('wanCredHint'))),
       h('div', { style: styles.row },
         h('span', null, t('modeLabel')),
         h('span', { style: { display: 'inline-flex', gap: 6 } },

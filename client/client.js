@@ -1695,11 +1695,13 @@ var zh = {
   lanHint: "\u624B\u673A\u8FDE\u540C\u4E00 WiFi \u540E\u626B\u7801\u6253\u5F00\uFF1B\u9700\u8981\u8F93\u5165\u7528\u6237\u540D\u4E0E\u5BC6\u7801",
   lanAccess: "\u5C40\u57DF\u7F51\u8BBF\u95EE",
   lanUrl: "\u8BBF\u95EE\u5730\u5740",
+  credTitle: "\u767B\u5F55\u51ED\u636E\uFF08\u5C40\u57DF\u7F51\u4E0E\u516C\u7F51\u901A\u7528\uFF09",
   credUser: "\u7528\u6237\u540D",
   credPass: "\u5BC6\u7801",
   credPlaceholder: "\u81F3\u5C11 8 \u4F4D",
   credGenerate: "\u968F\u673A\u751F\u6210",
   credSave: "\u4FDD\u5B58\u51ED\u636E",
+  credEdit: "\u4FEE\u6539 / \u81EA\u5B9A\u4E49",
   credSaved: "\u2705 \u51ED\u636E\u5DF2\u66F4\u65B0\uFF08\u624B\u673A\u4E0B\u6B21\u6253\u5F00\u9700\u91CD\u65B0\u8F93\u5165\uFF09",
   credShow: "\u663E\u793A",
   credHide: "\u9690\u85CF",
@@ -1711,6 +1713,7 @@ var zh = {
   wanDownloading: "\u23F3 \u9996\u6B21\u4F7F\u7528\u9700\u4E0B\u8F7D cloudflared\uFF08\u7EA6 55MB\uFF09\uFF0C\u8BF7\u7A0D\u5019\u2026",
   wanConnecting: "\u23F3 \u6B63\u5728\u8FDE\u63A5 Cloudflare \u8FB9\u7F18\u2026",
   wanEphemeral: "\u26A0\uFE0F \u6B64\u94FE\u63A5\u4EC5\u672C\u6B21\u5F00\u542F\u671F\u95F4\u6709\u6548\uFF0C\u52FF\u6536\u85CF\uFF1B\u56FA\u5B9A\u57DF\u540D\u8BF7\u7528\u547D\u540D\u96A7\u9053\u6A21\u5F0F",
+  wanCredHint: "\u624B\u673A\u767B\u5F55\u4F7F\u7528\u4E0A\u65B9\u300C\u767B\u5F55\u51ED\u636E\u300D\uFF08\u4E0E\u5C40\u57DF\u7F51\u540C\u4E00\u5957\uFF09",
   disclaimerTitle: "\u26A0\uFE0F \u5B89\u5168\u63D0\u793A",
   disclaimerBody: "\u5F00\u542F\u516C\u7F51 = \u628A\u672C\u673A DSH\uFF08\u80FD\u6267\u884C\u4EE3\u7801\uFF09\u66B4\u9732\u5230\u4E92\u8054\u7F51\u3002\u4EFB\u4F55\u62FF\u5230\u94FE\u63A5\u4E0E\u7528\u6237\u540D/\u5BC6\u7801\u7684\u4EBA\u90FD\u80FD\u64CD\u4F5C\u4F60\u7684\u7535\u8111\u3002\u8BF7\u786E\u8BA4\uFF1A\u2460 \u4F7F\u7528\u5F3A\u5BC6\u7801\u5E76\u59A5\u5584\u4FDD\u7BA1\uFF1B\u2461 \u7528\u5B8C\u7ACB\u5373\u5173\u95ED\uFF1B\u2462 \u516C\u53F8/\u6D89\u5BC6\u7F51\u7EDC\u5148\u786E\u8BA4\u5408\u89C4\u3002",
   disclaimerAgree: "\u6211\u5DF2\u77E5\u60C5\uFF0C\u540C\u610F\u5F00\u542F",
@@ -1734,11 +1737,13 @@ var en = {
   lanHint: "Scan to open once the phone joins the same Wi-Fi; username & password required",
   lanAccess: "LAN access",
   lanUrl: "Address",
+  credTitle: "Credentials (shared by LAN and public access)",
   credUser: "Username",
   credPass: "Password",
   credPlaceholder: "at least 8 chars",
   credGenerate: "Generate",
   credSave: "Save credentials",
+  credEdit: "Edit / customize",
   credSaved: "\u2705 Credentials updated (re-enter on the phone)",
   credShow: "Show",
   credHide: "Hide",
@@ -1750,6 +1755,7 @@ var en = {
   wanDownloading: "\u23F3 Downloading cloudflared on first use (~55MB), please wait\u2026",
   wanConnecting: "\u23F3 Connecting to the Cloudflare edge\u2026",
   wanEphemeral: "\u26A0\uFE0F This link is valid only while enabled \u2014 do not bookmark; use a named tunnel for a fixed address",
+  wanCredHint: "Log in on the phone with the credentials above (same for LAN)",
   disclaimerTitle: "\u26A0\uFE0F Security notice",
   disclaimerBody: "Enabling public access exposes this computer's DSH (which can execute code) to the internet. Anyone with the link and credentials can operate your computer. Confirm: \u2460 use a strong password and keep it safe; \u2461 turn it off when done; \u2462 check compliance on corporate networks.",
   disclaimerAgree: "I understand and agree",
@@ -1904,6 +1910,7 @@ function GateSettingsPanel({ rpcCall, t }) {
         null,
         lanUrl && (0, import_react.createElement)("img", { src: qrDataUrl(lanUrl), style: styles.qr, alt: "QR" }),
         lanUrl && (0, import_react.createElement)("div", { style: styles.code }, lanUrl),
+        (0, import_react.createElement)("div", { style: { ...styles.muted, marginTop: 10, fontWeight: 600 } }, t("credTitle")),
         (0, import_react.createElement)(
           "div",
           { style: styles.row },
@@ -1924,7 +1931,7 @@ function GateSettingsPanel({ rpcCall, t }) {
         ) : (0, import_react.createElement)(
           "div",
           { style: { marginTop: 8 } },
-          (0, import_react.createElement)("button", { style: styles.btn, onClick: () => setCredForm({ user: status?.credentials?.user ?? "dsh", pass: "" }) }, t("credSave") + " / " + t("credGenerate"))
+          (0, import_react.createElement)("button", { style: styles.primary, onClick: () => setCredForm({ user: status?.credentials?.user ?? "dsh", pass: "" }) }, "\u270F\uFE0F " + t("credEdit"))
         )
       ) : (0, import_react.createElement)("div", { style: styles.muted }, "\u4EE3\u7406\u672A\u5C31\u7EEA | gateway not ready")
     ),
@@ -1944,7 +1951,8 @@ function GateSettingsPanel({ rpcCall, t }) {
         null,
         (0, import_react.createElement)("img", { src: qrDataUrl(status.tunnel.url), style: styles.qr, alt: "QR" }),
         (0, import_react.createElement)("div", { style: styles.code }, status.tunnel.url),
-        namedMode ? null : (0, import_react.createElement)("div", { style: { ...styles.warn, marginTop: 6 } }, t("wanEphemeral"))
+        namedMode ? null : (0, import_react.createElement)("div", { style: { ...styles.warn, marginTop: 6 } }, t("wanEphemeral")),
+        (0, import_react.createElement)("div", { style: { ...styles.muted, marginTop: 6 } }, t("wanCredHint"))
       ),
       (0, import_react.createElement)(
         "div",
