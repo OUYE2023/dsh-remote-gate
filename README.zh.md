@@ -20,9 +20,13 @@ dsh web 的 `/api` 浏览器信任栅栏只接受 Host/Origin 为回环地址的
 
 ## 安装
 
+**从 GitHub Release 直装（推荐，无需 npm 账号）：**
+
 ```sh
-dsh plugin --profile web add dsh-remote-gate -w
+dsh plugin --profile web add https://github.com/OUYE2023/dsh-remote-gate/releases/download/v0.1.2/dsh-remote-gate-0.1.0.tgz -w
 ```
+
+`v0.1.2` 换成 [Releases](https://github.com/OUYE2023/dsh-remote-gate/releases) 页面上的最新版本号。
 
 重启 `dsh web` 后生效。重启后打开 dsh 设置 →「📱 手机访问」即可看到局域网地址与二维码。
 
@@ -31,6 +35,8 @@ dsh plugin --profile web add dsh-remote-gate -w
 ```sh
 dsh plugin --profile web add "D:\path\to\dsh-remote-gate" -w
 ```
+
+> npm 安装（`dsh plugin --profile web add dsh-remote-gate -w`）将在包发布到 npm 后可用。
 
 ## 使用
 

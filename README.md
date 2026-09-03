@@ -20,9 +20,13 @@ phone browser ──HTTP──> LAN direct ─────────┴─> ga
 
 ## Install
 
+**From the GitHub release (recommended — no npm account needed):**
+
 ```sh
-dsh plugin --profile web add dsh-remote-gate -w
+dsh plugin --profile web add https://github.com/OUYE2023/dsh-remote-gate/releases/download/v0.1.2/dsh-remote-gate-0.1.0.tgz -w
 ```
+
+Replace `v0.1.2` with the latest release tag from the [Releases](https://github.com/OUYE2023/dsh-remote-gate/releases) page.
 
 Restart `dsh web`, then open dsh Settings → "📱 Phone access" for LAN addresses and QR codes.
 
@@ -31,6 +35,8 @@ Local install (unpublished / development):
 ```sh
 dsh plugin --profile web add "D:\path\to\dsh-remote-gate" -w
 ```
+
+> npm install (`dsh plugin --profile web add dsh-remote-gate -w`) will be available once the package is published to npm.
 
 ## Usage
 
