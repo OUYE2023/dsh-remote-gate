@@ -99,6 +99,26 @@ test('无认证 401 / 错误密码 401 / 正确密码放行且改头', async () 
   });
 });
 
+test('剥离浏览器侧 sec-fetch-site，避免 dsh 0.3 栅栏误判 403', async () => {
+  await withGateway({}, async (gate, up) => {
+    const r = await rawRequest(gate.port, {
+      path: '/',
+      headers: {
+        authorization: basic('tester', 'secret123'),
+        host: 'evil.example.com:9999',
+        'sec-fetch-site': 'cross-site',
+        'sec-fetch-mode': 'navigate',
+        'user-agent': 'phone-browser',
+      },
+    });
+    assert.equal(r.status, 200);
+    const seen = up.seen.find((s) => s.url === '/' && s.method === 'GET');
+    assert.ok(seen, '请求应到达上游');
+    assert.equal(seen.headers['sec-fetch-site'], undefined, 'sec-fetch-site 应被移除');
+    assert.equal(seen.headers['user-agent'], 'phone-browser', '其它请求头应原样透传');
+  });
+});
+
 test('失败限速：连续 10 次错误密码后锁 429', async () => {
   await withGateway({}, async (gate) => {
     for (let i = 0; i < 10; i++) {
