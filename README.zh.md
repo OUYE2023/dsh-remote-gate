@@ -71,7 +71,10 @@ dsh-remote-gate rotate   # 重新生成随机密码（重启 dsh web 生效；�
 ## 兼容性
 
 - 要求 Node ≥ 20，dsh 以 web profile 运行。
-- 对 dsh ≥ 0.1.2-alpha.1 的浏览器会话启动 token 做了兼容（自动检测，旧版本跳过）。
+- 已在 dsh 0.1.5-rc.1、0.2.1-rc.2、0.3.0-rc.2 上验证（web profile、浏览器会话与设置面板）。
+- 浏览器会话启动 token：dsh 0.1.2–0.2.x 用 `connection.authenticatedUrl`，0.3.x 用 `webserver/entry-url` 事件（自动检测）。
+- 设置页 RPC 门禁：dsh 0.2.x 用 `connection.requestRejection`，0.3.x 用 `connection.authentication.authenticate`，均保留回环 Host 兜底；0.3 下该路由还位于 web server 默认鉴权策略之后。
+- 转发前会剥离浏览器侧 `Sec-Fetch-Site` 请求头：dsh 的 Host/Origin 栅栏会把 `cross-site` 直接判 403 `forbidden`（手机从其它 App 打开链接、Basic 认证后会出现）。
 - 局域网 HTTP（非安全上下文）下自动注入 `crypto.randomUUID` 与 `AbortSignal.any` polyfill（缺失时自动生效）。
 
 ## 开发

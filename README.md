@@ -70,7 +70,10 @@ dsh-remote-gate rotate   # re-roll the random password (takes effect on next dsh
 ## Compatibility
 
 - Node ≥ 20, dsh running the web profile.
-- Compatible with the dsh ≥ 0.1.2-alpha.1 browser session launch token (auto-detected; older versions skip it).
+- Tested with dsh 0.1.5-rc.1, 0.2.1-rc.2 and 0.3.0-rc.2 (web profile, browser session and settings panel).
+- Browser-session launch token: `connection.authenticatedUrl` (dsh 0.1.2–0.2.x) or the `webserver/entry-url` event (dsh 0.3.x), auto-detected.
+- RPC gate: `connection.requestRejection` (dsh 0.2.x) or `connection.authentication.authenticate` (dsh 0.3.x), falling back to a loopback Host check; on dsh 0.3 the route also runs behind the web server's default auth policy.
+- Strips the browser-side `Sec-Fetch-Site` header before forwarding: dsh's Host/Origin fence rejects `cross-site` with 403 `forbidden`, which happens after Basic auth when the phone opens the link from another app.
 - Injects `crypto.randomUUID` / `AbortSignal.any` polyfills for insecure LAN HTTP contexts (no-op where native).
 
 ## Development
