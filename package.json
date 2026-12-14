@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "dsh-remote-gate",
   "description": "兼容 DeepSeek Harness（DSH）的第三方远程访问插件：一个包、一个设置页，自定义用户名/密码，局域网扫码直连 + 公网 cloudflared 隧道，手机、平板或任何带浏览器的设备即开即用，客户端零安装。",
   "type": "module",
@@ -61,5 +61,5 @@
       "platform": "web"
     }
   },
-  "version": "0.1.3"
+  "version": "0.2.0"
 }
